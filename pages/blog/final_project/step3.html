@@ -11,7 +11,7 @@
 
     <script src="../../../scripts/theme-toggle.js"></script>
 
-    <title>Step 3 — Home Server Showcase</title>
+    <title>Containers and Deployment — Home Server Showcase</title>
 
     <!-- Bootstrap first, then shared and page styles -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -45,21 +45,31 @@
 
     <main>
 
-      <!-- PAGE CONTENT (placeholder: replace with the real Containers page) -->
-      <section class="section">
+      <section class="section step">
         <div class="container">
           <p class="label">Step 3 of 9</p>
-          <h1>Step 3</h1>
+          <h1>Containers and Deployment</h1>
+
           <div class="step-progress">
-            <label for="tutorial-progress">Step 3 of 9 - 33% complete</label>
+            <label for="tutorial-progress">33% complete</label>
             <progress id="tutorial-progress" value="3" max="9">33%</progress>
           </div>
+
           <nav class="project-nav" aria-label="Home server guide">
             <a class="btn btn-outline-primary btn--outline" href="step2.html">← Step 2</a>
             <a class="btn btn-primary btn--primary" href="step4.html">Step 4 →</a>
           </nav>
 
-          <p class="hero-intro">I started out running Docker with commands, but it got hard to keep track of, so I moved to Portainer. Now I usually add a Docker Compose YAML file, set any environment variables like ports or login tokens, and deploy it. For my admin panel, I push changes to GitHub, then click Update now and Portainer pulls and rebuilds it.</p>
+          <div class="step-layout">
+            <article class="card">
+              <p class="hero-intro">I started out running Docker with commands, but it got hard to keep track of, so I moved to Portainer. Now I usually add a Docker Compose YAML file, set any environment variables like ports or login tokens, and deploy it. For my admin panel, I push changes to GitHub, then click Update now and Portainer pulls and rebuilds it.</p>
+            </article>
+
+            <figure class="card step-media">
+              <div class="ph">[photo or diagram]</div>
+              <figcaption>How I deploy apps</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
