@@ -25,13 +25,12 @@ surface = Cards, header, footer and shaded strips
 text = Headings and Paragraphs
 muted = Captions, Footer
 border = Borders, Rules and window title bars
-accent = Links and Buttons
+accent = Links and focus outlines (teal)
 accent-text = Text printed on a button
 teal = ridge borders and main theme
-red = hover color and secondary theme color
-amber = Primary button and "in progress" accents
+purple = hover color, primary buttons and secondary theme color
 amber-text = Amber text that stays readable
-on-amber = Text printed on an amber button
+on-purple = Text printed on a purple button
 shadow = shadow under cards and buttons
 dots = faint dot grid on the page background
 scan = faint scanlines on cards, windows and title bars
@@ -71,13 +70,12 @@ Guide
   --text: #1a1c1e;
   --muted: #5c6166;
   --border: #dfe2e6;
-  --accent: #3265d0;
+  --accent: var(--teal);
   --accent-text: #ffffff;
   --teal: #087680;
-  --red: #c4271d;
-  --amber: #8055c8;
+  --purple: #8055c8;
   --amber-text: #8a4b00;
-  --on-amber: #ffffff;
+  --on-purple: #ffffff;
   --shadow: #0000002e;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-heading: "Jersey 10", "Atkinson Hyperlegible", sans-serif;
@@ -98,13 +96,12 @@ Guide
     --text: #e6e8eb;
     --muted: #9aa1ab;
     --border: #3f464f;
-    --accent: #e6e8eb;
+    --accent: var(--teal);
     --accent-text: #1c1e22;
     --teal: #19d3dc;
-    --red: #f46a63;
-    --amber: #a184d8;
+    --purple: #a184d8;
     --amber-text: #f2a33a;
-    --on-amber: #1a1208;
+    --on-purple: #1a1208;
     --shadow: #0000008c;
     --dots: #ffffff0f;
     --scan: #ffffff08;
@@ -118,13 +115,12 @@ Guide
   --text: #e6e8eb;
   --muted: #9aa1ab;
   --border: #3f464f;
-  --accent: #e6e8eb;
+  --accent: var(--teal);
   --accent-text: #1c1e22;
   --teal: #19d3dc;
-  --red: #f46a63;
-  --amber: #a184d8;
+  --purple: #a184d8;
   --amber-text: #f2a33a;
-  --on-amber: #1a1208;
+  --on-purple: #1a1208;
   --shadow: #0000008c;
   --dots: #ffffff0f;
   --scan: #ffffff08;
@@ -186,7 +182,7 @@ a {
 
 
 a:hover {
-  color: var(--red);
+  color: var(--purple);
 
 }
 
@@ -366,8 +362,8 @@ label + title on left, link on right
 
 /* Hover = pressed halfway, click = pressed flat (same as .btn) */
 .site-nav a:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--purple);
+  color: var(--purple);
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--shadow);
 
@@ -415,16 +411,16 @@ label + title on left, link on right
   left: 2px;
   width: 14px;
   height: 14px;
-  border: 2px ridge var(--on-amber);
+  border: 2px ridge var(--on-purple);
   border-radius: 3px;
-  background: var(--amber);
+  background: var(--purple);
   transition: transform 160ms ease;
 
 }
 
 
 .theme-toggle:hover .theme-toggle-track {
-  border-color: var(--red);
+  border-color: var(--purple);
 
 }
 
@@ -463,23 +459,16 @@ label + title on left, link on right
 
 .site-nav a[aria-current] {
   background: color-mix(in srgb, var(--surface) 70%, var(--muted));
-  border-color: var(--muted);
-  color: var(--muted);
+  border-color: var(--purple);
+  color: var(--text);
   font-weight: bold;
   scale: 0.94;
-  filter: grayscale(1);
-  opacity: 0.7;
-}
-
-.site-footer .site-nav a[aria-current] {
-  background: color-mix(in srgb, var(--surface) 70%, var(--muted));
 }
 
 .site-nav a[aria-current]:hover {
-  border-color: var(--red);
-  color: var(--red);
-  filter: none;
-  opacity: 1;
+  background: var(--surface);
+  border-color: var(--purple);
+  color: var(--purple);
 }
 
 
@@ -520,8 +509,8 @@ label + title on left, link on right
 
 /* Hover = pressed halfway, click = pressed flat */
 .btn:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--purple);
+  color: var(--purple);
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--shadow);
 
@@ -536,15 +525,15 @@ label + title on left, link on right
 
 
 .btn--primary {
-  background: var(--amber);
-  color: var(--on-amber);
-  border-color: var(--on-amber);
+  background: var(--purple);
+  color: var(--on-purple);
+  border-color: var(--on-purple);
 
 }
 
 
 .btn--primary:hover {
-  color: var(--on-amber);
+  color: var(--on-purple);
 
 }
 
@@ -640,8 +629,8 @@ label + title on left, link on right
 
 /* Hover = pressed halfway, click = pressed flat (same as .btn) */
 .iconlink:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--purple);
+  color: var(--purple);
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--shadow);
 }
@@ -668,7 +657,7 @@ label + title on left, link on right
   content: "";
   width: 10px;
   height: 10px;
-  background: var(--amber);
+  background: var(--purple);
 }
 
 
@@ -1056,7 +1045,7 @@ label + title on left, link on right
 
 
 .contact-buttons .btn--primary .icon {
-  color: var(--on-amber);
+  color: var(--on-purple);
 }
 
 

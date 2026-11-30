@@ -71,23 +71,19 @@ Guide
    theme.css .thumb img already crops to 4:3.
 
    Blog        = default look (teal border)
-   Coursework  = card--course (amber border + light amber tint)
-   Both        = card--both (teal top-left half, amber bottom-right half) */
+   Coursework  = card--course (purple border)
+   Both        = card--both (teal and purple border) */
 
 .card--course {
-  border-color: var(--amber);
-  background-color: color-mix(in srgb, var(--amber) 10%, var(--surface));
+  border-color: var(--purple);
 }
 
 .card--course .window {
-  border-color: var(--amber);
+  border-color: var(--purple);
 }
 
 .card--both {
-  border-color: var(--teal) var(--amber) var(--amber) var(--teal);
-  background-image:
-    linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--amber) 14%, transparent) 50%),
-    repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 4px);
+  border-color: var(--teal) var(--purple) var(--purple) var(--teal);
 }
 
 
@@ -120,11 +116,11 @@ Guide
   justify-content: center;
 }
 
-/* Active filter = the amber look of .btn--primary */
+/* Active filter uses the same purple as .btn--primary */
 .filter-list .btn[aria-pressed="true"] {
-  background: var(--amber);
-  color: var(--on-amber);
-  border-color: var(--on-amber);
+  background: var(--purple);
+  color: var(--on-purple);
+  border-color: var(--on-purple);
 }
 
 .filter-status {
