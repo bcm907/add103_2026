@@ -75,9 +75,9 @@ Guide
   --accent-text: #ffffff;
   --teal: #087680;
   --red: #c4271d;
-  --amber: #f2a33a;
+  --amber: #8055c8;
   --amber-text: #8a4b00;
-  --on-amber: #1a1208;
+  --on-amber: #ffffff;
   --shadow: #0000002e;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-heading: "Jersey 10", "Atkinson Hyperlegible", sans-serif;
@@ -102,7 +102,7 @@ Guide
     --accent-text: #1c1e22;
     --teal: #19d3dc;
     --red: #f46a63;
-    --amber: #f2a33a;
+    --amber: #a184d8;
     --amber-text: #f2a33a;
     --on-amber: #1a1208;
     --shadow: #0000008c;
@@ -122,7 +122,7 @@ Guide
   --accent-text: #1c1e22;
   --teal: #19d3dc;
   --red: #f46a63;
-  --amber: #f2a33a;
+  --amber: #a184d8;
   --amber-text: #f2a33a;
   --on-amber: #1a1208;
   --shadow: #0000008c;
