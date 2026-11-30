@@ -12,7 +12,7 @@ found in: styles/pages/
 AI Disclaimer
 
 Vast majority of this site and pages was built by myself and no
-course work pages were generated using AI. 
+course work page content was generated using AI.
 
 Things AI was used for; Redundant tasks, catching CSS/HTML errors, making fine tuned/minor adjustments to styles and elements on pages (If I wanted a button moved over a few pixels and just couldn't figure out how), checking links, and periodically reviewing my work upon request.
 
@@ -71,14 +71,16 @@ Guide
   --text: #1a1c1e;
   --muted: #5c6166;
   --border: #dfe2e6;
-  --accent: #3b6fe0;
+  --accent: #3265d0;
   --accent-text: #ffffff;
-  --teal: #0b7f88;
+  --teal: #087680;
   --red: #c4271d;
   --amber: #f2a33a;
   --amber-text: #8a4b00;
   --on-amber: #1a1208;
   --shadow: #0000002e;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-heading: "Jersey 10", "Atkinson Hyperlegible", sans-serif;
 
   /* texture: dot grid + scanlines */
   --dots: #00000014;
@@ -88,8 +90,9 @@ Guide
 
 
 /* DARK MODE */ 
+/* Use dark colors when the system is dark, unless light was chosen */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-bs-theme="light"]) {
     --bg: #1c1e22;
     --surface: #262a2f;
     --text: #e6e8eb;
@@ -98,19 +101,35 @@ Guide
     --accent: #e6e8eb;
     --accent-text: #1c1e22;
     --teal: #19d3dc;
-    --red: #e8453c;
+    --red: #f46a63;
     --amber: #f2a33a;
     --amber-text: #f2a33a;
     --on-amber: #1a1208;
     --shadow: #0000008c;
-
-    /* texture: dot grid + scanlines */
     --dots: #ffffff0f;
     --scan: #ffffff08;
-  
   }
-
 }
+
+/* Use dark colors when the visitor chooses dark mode */
+:root[data-bs-theme="dark"] {
+  --bg: #1c1e22;
+  --surface: #262a2f;
+  --text: #e6e8eb;
+  --muted: #9aa1ab;
+  --border: #3f464f;
+  --accent: #e6e8eb;
+  --accent-text: #1c1e22;
+  --teal: #19d3dc;
+  --red: #f46a63;
+  --amber: #f2a33a;
+  --amber-text: #f2a33a;
+  --on-amber: #1a1208;
+  --shadow: #0000008c;
+  --dots: #ffffff0f;
+  --scan: #ffffff08;
+}
+
 
 /* --- 2. BASIC PAGE SETTINGS --- */
 * { 
@@ -120,7 +139,7 @@ Guide
 
 body {
   margin: 0;
-  font-family: Atkinson Hyperlegible, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   background-color: var(--bg);
@@ -133,10 +152,13 @@ body {
 /* --- 3. HEADINGS, LINKS, IMAGES --- */
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6 {
   margin: 0 0 12px;
   line-height: 1.2;
-  font-family: "Jersey 10", "Atkinson Hyperlegible", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 400;
 
 }
@@ -357,6 +379,78 @@ label + title on left, link on right
   box-shadow: none;
 
 }
+
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+
+
+}
+
+
+.theme-toggle-track {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 38px;
+  border: 3px ridge var(--teal);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--shadow);
+
+}
+
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border: 2px ridge var(--on-amber);
+  border-radius: 3px;
+  background: var(--amber);
+  transition: transform 160ms ease;
+
+}
+
+
+.theme-toggle:hover .theme-toggle-track {
+  border-color: var(--red);
+
+}
+
+
+
+.theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
+  transform: translateY(14px);
+
+}
+
+
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-thumb {
+    transition: none;
+  }
+}
+
+
+
 
 
 .site-footer .site-nav a {

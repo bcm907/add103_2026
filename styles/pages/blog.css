@@ -55,11 +55,6 @@ Guide
 }
 
 
-.card--mini h3 {
-  font-size: 22px;
-
-}
-
 .posts-archive .card-links {
   align-items: flex-start;
 }
@@ -70,19 +65,76 @@ Guide
 }
 
 
-@media (min-width: 700px) {
-  .posts-archive {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* --- 3. CARDS ---
+   Every entry is the same wide card (card--post): 4:3 thumbnail on the left,
+   text on the right, one per row. Thumbnail image: 800 x 600 px (4:3);
+   theme.css .thumb img already crops to 4:3.
 
-  }
+   Blog        = default look (teal border)
+   Coursework  = card--course (amber border + light amber tint)
+   Both        = card--both (teal top-left half, amber bottom-right half) */
 
+.card--course {
+  border-color: var(--amber);
+  background-color: color-mix(in srgb, var(--amber) 10%, var(--surface));
+}
+
+.card--course .window {
+  border-color: var(--amber);
+}
+
+.card--both {
+  border-color: var(--teal) var(--amber) var(--amber) var(--teal);
+  background-image:
+    linear-gradient(135deg, transparent 50%, color-mix(in srgb, var(--amber) 14%, transparent) 50%),
+    repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 4px);
 }
 
 
-@media (min-width: 1000px) {
-  .posts-archive {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Placeholder until a real thumbnail is added: same 4:3 box as .thumb img */
+.thumb-ph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--border);
+}
 
-  }
 
+/* --- 4. FILTER BUTTONS (sidebar) --- */
+.sidebar .filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-left: 0;      /* removes the bullet indent from .sidebar ul */
+  list-style: none;
+}
+
+.sidebar .filter-list .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Active filter = the amber look of .btn--primary */
+.filter-list .btn[aria-pressed="true"] {
+  background: var(--amber);
+  color: var(--on-amber);
+  border-color: var(--on-amber);
+}
+
+.filter-status {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* .card sets display:flex, which beats the browser's rule for [hidden],
+   so hidden cards need this or they stay on screen. */
+.posts-archive [hidden] {
+  display: none;
 }

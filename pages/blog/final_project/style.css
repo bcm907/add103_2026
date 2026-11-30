@@ -31,3 +31,40 @@ Colors come from theme.css variables, so nothing is hard-coded here.
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+
+.step-progress {
+  max-width: 36rem;
+  margin: 1.25rem 0 1.75rem;
+
+}
+
+.step-progress label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+
+}
+
+.step-progress progress {
+  display: block;
+  width: 100%;
+  height: 1.2rem;
+  accent-color: var(--teal);
+
+}
+
+
+.project-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+
+}
+
+

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 
+<!--
 📚 PAGE: Blog
 📁 FILE: pages/blog/blog.html
 
@@ -13,7 +13,7 @@ PURPOSE:
 AI Disclaimer
 
 Vast majority of this site and pages was built by myself and no
-course work pages were generated using AI. 
+course work pages were generated using AI.
 
 Things AI was used for; Redundant tasks, catching CSS/HTML errors, making fine tuned/minor adjustments to styles and elements on pages (If I wanted a button moved over a few pixels and just couldn't figure out how), checking links, and periodically reviewing my work upon request.
 
@@ -50,15 +50,15 @@ Things AI was used for; Redundant tasks, catching CSS/HTML errors, making fine t
   <header class="site-header">
     <!-- Link returns to homepage -->
     <a class="site-title" href="../../index.html">
-        <img src="../../assets/general_images/BCnDNS_Logo1.svg" alt="BCnDNS Labs logo">
+        <img src="../../assets/logos/bcndlabslogo.png" alt="BCnD Labs logo">
     </a>
 
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="../../index.html">Home</a></li>
         <li><a href="blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../projects/projects.html">Projects</a></li>
         <li><a href="../about/about.html">About</a></li>
-        <li><a href="../contact/contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -69,136 +69,285 @@ Things AI was used for; Redundant tasks, catching CSS/HTML errors, making fine t
 
     <section class="section">
       <div class="container">
-        <p class="label">01 / Portal</p>
-        <h1>Course Portal / Blog</h1>
+        <div class="page-layout">
+
+          <aside class="sidebar">
+            <p class="label">01 / Blog</p>
+            <h1>Blog</h1>
+            <p>Posts, Projects, and coursework.</p>
+            <nav aria-label="Filter posts">
+              <ul class="filter-list">
+                <li><button type="button" class="btn btn--outline" data-filter="all" aria-pressed="true">All</button></li>
+                <li><button type="button" class="btn btn--outline" data-filter="blog" aria-pressed="false">Blog</button></li>
+                <li><button type="button" class="btn btn--outline" data-filter="coursework" aria-pressed="false">Coursework</button></li>
+              </ul>
+            </nav>
+            <p id="filter-status" class="filter-status" aria-live="polite">Showing all entries</p>
+          </aside>
+
+          <div class="page-main">
 
           <!-- BEGIN PORTAL POSTS -->
           <div class="posts-archive">
 
-              <!-- WEEK 11 -->
-              <article class="card card--mini" id="week-11">
-                  <ul class="chips"><li class="chip">Week 11</li><li class="chip">CSS & JS</li></ul>
-                  <h3>Pixel Car Animations & Music Gallery</h3>
-                  <p>Pixel Car themed css animations, courtesy of Animista. Plus a Javascript gallery of music gear!</p>
-                  <div class="card-links">
-                    <a href="week_11/css_animations/index.html">11A: CSS Animations ↗</a>
-                    <a href="week_11/dom_gallery/index.html">11B: Music Gear gallery ↗</a>
+              <!-- FEATURED POST: tagged blog + coursework, so it shows under both filters.
+                   BLOG POST CARD = long card (card--post) with a 4:3 thumbnail.
+                   When the real image is ready, replace the .thumb-ph div with:
+                   <img src="..." alt="..."> (800 x 600 px, 4:3) -->
+              <article class="card card--post card--both" id="featured" data-category="blog coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">preview.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
                   </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                  <ul class="chips">
+                    <li class="chip">Featured</li>
+                    <li class="chip">Blog</li>
+                    <li class="chip chip--amber">Coursework</li>
+                    <li class="chip">Final Project</li>
+                  </ul>
+                  <h2>Home Server Showcase</h2>
+                  <p>My final project: a walkthrough of the home server I built and run, from the hardware to the security.</p>
+                  <div class="card-links">
+                    <a href="final_project/overview.html">View the project ↗</a>
+                  </div>
+                </div>
+              </article>
+              <!-- END FEATURED POST -->
+
+              <!-- WEEK 11 -->
+              <article class="card card--post card--course" id="week-11" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-11.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
+                  </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                    <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 11</li><li class="chip">CSS & JS</li></ul>
+                    <h3>Pixel Car Animations & Music Gallery</h3>
+                    <p>Pixel Car themed css animations, courtesy of Animista. Plus a Javascript gallery of music gear!</p>
+                    <div class="card-links">
+                      <a href="week_11/css_animations/index.html">11A: CSS Animations ↗</a>
+                      <a href="week_11/dom_gallery/index.html">11B: Music Gear gallery ↗</a>
+                    </div>
+
+                </div>
               </article>
               <!-- END WEEK 11-->
 
 
               <!-- WEEK 10 -->
-              <article class="card card--mini" id="week-10">
-                  <ul class="chips"><li class="chip">Week 10</li><li class="chip">Responsive Images</li></ul>
-                  <h3>Pixel Wildlife</h3>
-                  <p>A gallery of pixel art wildlife with responsive images and WebP</p>
-                  <div class="card-links">
-                    <a href="Week_10/responsive_images/index.html">10A: Wildlife gallery ↗</a>
-                    <a href="Week_10/media/index.html">10B: Media Lounge ↗</a>
+              <article class="card card--post card--course" id="week-10" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-10.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
                   </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                    <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 10</li><li class="chip">Responsive Images</li></ul>
+                    <h3>Pixel Wildlife</h3>
+                    <p>A gallery of pixel art wildlife with responsive images and WebP</p>
+                    <div class="card-links">
+                      <a href="Week_10/responsive_images/index.html">10A: Wildlife gallery ↗</a>
+                      <a href="Week_10/media/index.html">10B: Media Lounge ↗</a>
+                    </div>
+
+                </div>
               </article>
               <!-- END WEEK 10-->
 
 
 
               <!-- WEEK 9 -->
-              <article class="card card--mini" id="week-09">
-                  <ul class="chips"><li class="chip">Week 9</li><li class="chip">Bootstrap</li></ul>
-                  <h3>Bootstrap Grid and Components</h3>
-                  <p>Grid layouts and components built with no custom CSS.</p>
-                  <div class="card-links">
-                    <a href="week_09/grid/index.html">9A: Grid album ↗</a>
-                    <a href="week_09/components/index.html">9B: Components ↗</a>
+              <article class="card card--post card--course" id="week-09" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-09.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
                   </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                    <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 9</li><li class="chip">Bootstrap</li></ul>
+                    <h3>Bootstrap Grid and Components</h3>
+                    <p>Grid layouts and components built with no custom CSS.</p>
+                    <div class="card-links">
+                      <a href="week_09/grid/index.html">9A: Grid album ↗</a>
+                      <a href="week_09/components/index.html">9B: Components ↗</a>
+                    </div>
+
+                </div>
               </article>
               <!-- END WEEK 9-->
 
               <!-- WEEK 7 -->
-              <article class="card card--mini" id="week-07">
-                  <ul class="chips"><li class="chip">Week 7</li><li class="chip">Responsive CSS</li></ul>
-                  <h3>Profile card and Responsive Gallery</h3>
-                  <p>A profile card and travel log that resize for different screen sizes.</p>
-                  <div class="card-links">
-                    <a href="week_07/7a_profilecard/index.html">7A: Profile Card ↗</a>
-                    <a href="week_07/7b_responsephoto/index.html">7B: Responsive Gallery ↗</a>
+              <article class="card card--post card--course" id="week-07" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-07.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
                   </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                    <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 7</li><li class="chip">Responsive CSS</li></ul>
+                    <h3>Profile card and Responsive Gallery</h3>
+                    <p>A profile card and travel log that resize for different screen sizes.</p>
+                    <div class="card-links">
+                      <a href="week_07/7a_profilecard/index.html">7A: Profile Card ↗</a>
+                      <a href="week_07/7b_responsephoto/index.html">7B: Responsive Gallery ↗</a>
+                    </div>
+
+                </div>
               </article>
               <!-- END WEEK 7 -->
 
               <!-- WEEK 6 -->
-              <article class="card card--mini" id="week-06">
-                  <ul class="chips"><li class="chip">Week 6</li><li class="chip">CSS grid</li></ul>
-                  <h3>Grid layout and gallery</h3>
-                  <p>A travel log and photo gallery laid out with CSS grid.</p>
-                  <div class="card-links">
-                    <a href="week_06/6a_grid/index.html">6A: Grid ↗</a>
-                    <a href="week_06/6b_gallery/gallery_v1.html">6B: Gallery ↗</a>
+              <article class="card card--post card--course" id="week-06" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-06.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
                   </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                    <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 6</li><li class="chip">CSS grid</li></ul>
+                    <h3>Grid layout and gallery</h3>
+                    <p>A travel log and photo gallery laid out with CSS grid.</p>
+                    <div class="card-links">
+                      <a href="week_06/6a_grid/index.html">6A: Grid ↗</a>
+                      <a href="week_06/6b_gallery/gallery_v1.html">6B: Gallery ↗</a>
+                    </div>
+
+                </div>
               </article>
               <!-- END WEEK 6 -->
-            <article class="card card--mini" id="week-05">
-              <ul class="chips"><li class="chip">Week 5</li><li class="chip">Flexbox</li></ul>
-              <h3>Flexbox</h3>
-              <p>Flexbox layouts for a gallery and hero section.</p>
-              <div class="card-links">
-                <a href="week_05/5a_flexbox/index.html">5A: Flexbox ↗</a>
-                <a href="week_05/gallery/gallery.html">5A: Gallery ↗</a>
-                <a href="week_05/hero/index.html">5B: Hero ↗</a>
-              </div>
-            </article>
+            <article class="card card--post card--course" id="week-05" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-05.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
+                  </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 5</li><li class="chip">Flexbox</li></ul>
+                <h3>Flexbox</h3>
+                <p>Flexbox layouts for a gallery and hero section.</p>
+                <div class="card-links">
+                  <a href="week_05/5a_flexbox/index.html">5A: Flexbox ↗</a>
+                  <a href="week_05/gallery/gallery.html">5A: Gallery ↗</a>
+                  <a href="week_05/hero/index.html">5B: Hero ↗</a>
+                </div>
+
+                </div>
+              </article>
             <!-- END WEEK 5 -->
-            
+
             <!-- WEEK 4 -->
-            <article class="card card--mini" id="week-04">
-              <ul class="chips"><li class="chip">Week 4</li><li class="chip">Layout</li></ul>
-              <h3>Layout</h3>
-              <p>A hobby page styled with CSS.</p>
-              <div class="card-links">
-                <a href="week_04/layout/index.html">4B: Hobby Page ↗</a>
-                <a href="week_04/outline/index.html">4A: Outline ↗</a>
-              </div>
-            </article>
+            <article class="card card--post card--course" id="week-04" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-04.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
+                  </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 4</li><li class="chip">Layout</li></ul>
+                <h3>Layout</h3>
+                <p>A hobby page styled with CSS.</p>
+                <div class="card-links">
+                  <a href="week_04/layout/index.html">4B: Hobby Page ↗</a>
+                  <a href="week_04/outline/index.html">4A: Outline ↗</a>
+                </div>
+
+                </div>
+              </article>
             <!-- END WEEK 4 -->
-            
+
             <!-- WEEK 3 -->
-            <article class="card card--mini" id="week-03">
-              <ul class="chips"><li class="chip">Week 3</li><li class="chip">Tables and Images</li></ul>
-              <h3>Calendar and Portal</h3>
-              <p>A birthday calendar and photo gallery.</p>
-              <div class="card-links">
-                <a href="week_03/calendar/index.html">3A: Calendar ↗</a>
-                <a href="week_03/portal/index.html">3B: Portal ↗</a>
-              </div>
-            </article>
+            <article class="card card--post card--course" id="week-03" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-03.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
+                  </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 3</li><li class="chip">Tables and Images</li></ul>
+                <h3>Calendar and Portal</h3>
+                <p>A birthday calendar and photo gallery.</p>
+                <div class="card-links">
+                  <a href="week_03/calendar/index.html">3A: Calendar ↗</a>
+                  <a href="week_03/portal/index.html">3B: Portal ↗</a>
+                </div>
+
+                </div>
+              </article>
             <!-- END WEEK 3 -->
 
             <!-- WEEK 2 -->
-            <article class="card card--mini" id="week-02">
-              <ul class="chips"><li class="chip">Week 2</li><li class="chip">HTML and CSS</li></ul>
-              <h3>Review and Ugly Page</h3>
-              <p>TV show review and intentionally ugly page.</p>
-              <div class="card-links">
-                <a href="week_02/review/index.html">2A: Review ↗</a>
-                <a href="week_02/ugly/index.html">2B: Ugly Page ↗</a>
-              </div>
-            </article>
+            <article class="card card--post card--course" id="week-02" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-02.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
+                  </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 2</li><li class="chip">HTML and CSS</li></ul>
+                <h3>Review and Ugly Page</h3>
+                <p>TV show review and intentionally ugly page.</p>
+                <div class="card-links">
+                  <a href="week_02/review/index.html">2A: Review ↗</a>
+                  <a href="week_02/ugly/index.html">2B: Ugly Page ↗</a>
+                </div>
+
+                </div>
+              </article>
             <!-- END WEEK 2 -->
 
             <!-- WEEK 1 -->
-            <article class="card card--mini" id="week-01">
-              <ul class="chips"><li class="chip">Week 1</li><li class="chip">Git and GitHub</li></ul>
-              <h3>Git</h3>
-              <p>Notes on Git, GitHub, and the VS Code source control workflow.</p>
-              <div class="card-links">
-                <a href="week_01/git.html">Git ↗</a>
-              </div>
-            </article>
+            <article class="card card--post card--course" id="week-01" data-category="coursework">
+                <div class="window thumb">
+                  <div class="window-bar">
+                    <span class="window-title">week-01.png</span>
+                    <span class="window-buttons" aria-hidden="true"><span></span><span></span></span>
+                  </div>
+                  <div class="thumb-ph">thumbnail 800 × 600 (4:3)</div>
+                </div>
+                <div class="card-body">
+                <ul class="chips"><li class="chip chip--amber">Coursework</li><li class="chip">Week 1</li><li class="chip">Git and GitHub</li></ul>
+                <h3>Git</h3>
+                <p>Notes on Git, GitHub, and the VS Code source control workflow.</p>
+                <div class="card-links">
+                  <a href="week_01/git.html">Git ↗</a>
+                </div>
+
+                </div>
+              </article>
             <!-- END WEEK 1 -->
 
           <!-- END PORTAL POSTS -->
           </div>
+          <!-- END posts-archive -->
 
+          </div>
+          <!-- END page-main -->
+
+        </div>
+        <!-- END page-layout -->
 
       </div>
     </section>
@@ -215,13 +364,15 @@ Things AI was used for; Redundant tasks, catching CSS/HTML errors, making fine t
         <ul>
           <li><a href="../../index.html">Home</a></li>
           <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="../projects/projects.html">Projects</a></li>
           <li><a href="../about/about.html">About</a></li>
-          <li><a href="../contact/contact.html">Contact</a></li>
+          <li><a href="../about/about.html#contact">Contact</a></li>
         </ul>
       </nav>
     </footer>
     <!-- 🦶 END FOOTER -->
 
 
+  <script src="../../scripts/blog.js" defer></script>
 </body>
 </html>
